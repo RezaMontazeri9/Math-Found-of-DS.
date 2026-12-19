@@ -1,0 +1,1150 @@
+% ============================================================
+% LaTeX conversion of "Assignments1_FoundationOfR.md"
+% Content preserved verbatim (typos, punctuation, etc.).
+%
+% REQUIRED EXTERNAL FILES (for \lstinputlisting):
+%   Exercise_2_24_2.R
+%   Exercise_2_24_3.R
+%   Exercise_2_24_4_1.R ... Exercise_2_24_4_7.R
+%   Exercise_2_24_5_A.1.R ... Exercise_2_24_5_A.3.R
+%   Exercise_2_24_5_B.1.R, Exercise_2_24_5_B.2.R
+%   Exercise_2_24_6.R
+%   Exercise_3_17_1_A.2.R
+%   Exercise_3_17_1_A.3_and_B.3.R
+%
+% Compile with pdflatex (no external tools required).
+% ============================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{amsmath}
+\usepackage{titlesec}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black,
+}
+\urlstyle{tt}
+
+\titleformat{\paragraph}[block]{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\titleformat{\subparagraph}[block]{\normalfont\small\bfseries}{}{0pt}{}
+\titlespacing*{\subparagraph}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codeframe}{RGB}{200,200,200}
+\definecolor{keywordcolor}{RGB}{0,0,180}
+\definecolor{stringcolor}{RGB}{163,21,21}
+\definecolor{commentcolor}{RGB}{0,128,0}
+\definecolor{numbercolor}{RGB}{128,128,128}
+
+\lstdefinelanguage{Rlang}{
+  morekeywords={if,else,repeat,while,function,for,next,break,in,TRUE,FALSE,NULL,Inf,NaN,NA,NA_integer_,NA_real_,NA_complex_,NA_character_},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]",
+  morestring=[b]',
+  alsoletter={._},
+  morekeywords={library,require,read.csv,write.csv,read_html,html_table,html_elements,head,str,dim,names,table,reshape,hist,density,plot,cor,mean,summary,is.na,sum,length,unique,cat,print,rnorm,rcauchy,rt,qqnorm,qqline,quantile,sd,var,median,sapply,lapply,apply,paste,paste0,sprintf,ncol,nrow,seq,rep,class,setwd,getwd,data.frame,matrix,list,vector,numeric,character,logical,factor,levels,subset,which,order,sort,merge,rbind,cbind,install.packages},
+}
+
+\lstset{
+  captionpos=b,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{codeframe},
+  backgroundcolor=\color{codebg},
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  tabsize=2,
+  columns=fullflexible,
+  keepspaces=true,
+}
+
+\lstdefinestyle{rcode}{
+  language=Rlang,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{keywordcolor}\bfseries,
+  commentstyle=\color{commentcolor}\itshape,
+  stringstyle=\color{stringcolor},
+  numbers=left,
+  numberstyle=\tiny\color{numbercolor},
+  numbersep=5pt,
+}
+
+\lstdefinestyle{outputblock}{
+  language={},
+  basicstyle=\ttfamily\small,
+  keywordstyle={},
+  commentstyle={},
+  stringstyle={},
+  numbers=none,
+}
+
+\lstdefinestyle{bashcode}{
+  language=bash,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{keywordcolor}\bfseries,
+  commentstyle=\color{commentcolor}\itshape,
+  stringstyle=\color{stringcolor},
+  numbers=none,
+}
+
+\setcounter{secnumdepth}{-1}
+\newcommand{\rinc}[1]{\href{run:\detokenize{#1}}{\texttt{include(\detokenize{"#1"})}}}
+
+\begin{document}
+
+\section*{Book}
+\begin{verbatim}
+Data Science and Predictive Analytics
+Chapter 2 : 2.24.1, 2.24.2, 2.24.3, 2.24.4, 2.24.5, 2.24.6
+Chapter 3 : 3.17.1, 3.17.3
+\end{verbatim}
+
+\section{Chapter 2}
+
+\subsection{2.24.1}
+\textbf{Confirm that You Have Installed R/RStudio}\\
+You should be able to download and load the Foundations of R code in RStudio and then run all the examples.
+
+\textbf{DONE}
+
+\subsection{2.24.2}
+\textbf{Long-to-Wide Data Format Translation}\\
+Load the SOCR Parkinson's Disease data in the long-format (\url{http://wiki.socr.umich.edu/index.php/SOCR_Data_PD_BiomedBigMetadata#Data_Table}) and export it in the wide format. You can only do five variables you choose (not all), but note that there are several time observations for each subject. You can try using the \textit{reshape} command.
+
+\textbf{DONE}
+
+\rinc{Exercise_2_24_2.R}
+
+\subsubsection{1th Step}
+"Rvest" installation package
+
+\begin{lstlisting}[style=rcode]
+install.packages("rvest")
+library(rvest)
+\end{lstlisting}
+
+\textbf{DONE}
+
+\subsubsection{2th Step}
+My internet is working fine, and I have correctly installed R/RStudio along with the Rvest library. However, I've spent a great deal of time struggling with the codes below, but it just isn't working. The only solution is to go to that URL, save the page content as an HTML file, perform some operations on that file, and then convert it into a CSV.
+
+\begin{lstlisting}[style=rcode]
+library(rvest)
+
+url <- "https://wiki.socr.umich.edu/index.php/SOCR_Data_PD_BiomedBigMetadata"
+
+wiki <- read_html(url)
+\end{lstlisting}
+
+\begin{lstlisting}[style=rcode]
+library(rvest)
+
+wiki <- read_html(
+  "https://wiki.socr.umich.edu/index.php/SOCR_Data_PD_BiomedBigMetadata"
+)
+
+pd_data <- html_table(
+  html_elements(wiki, "table")[[1]]
+)
+\end{lstlisting}
+
+\begin{lstlisting}[style=bashcode]
+curl -IL "https://wiki.socr.umich.edu/index.php/SOCR_Data_PD_BiomedBigMetadata"
+\end{lstlisting}
+
+There were many more codes, too, that I don't remember.
+
+To access \texttt{https://wiki.socr.umich.edu/index.php/SOCR\_Data\_PD\_BiomedBigMetadata}, you must pass a test to prove you are not a robot.
+
+\subsubsection{3th Step}
+
+I downloaded the content from the link \texttt{https://wiki.socr.umich.edu/index.php/SOCR\_Data\_PD\_BiomedBigMetadata} as HTML, even though the AI disagreed with me.
+
+The name of our downloaded file is \texttt{SOCR Data PD BiomedBigMetadata - SOCR.html}
+
+This file contains 40,109 lines---that's a lot. To reduce its size, I need to remove a large portion of the lines and replace them with ``...'' so that I can send it to an AI. The goal is to have the AI write a BASH script for me that converts the original file into a CSV.
+
+\subsubsection{4th Step}
+
+I deleted lines 300 through 39,400 and replaced them with \texttt{==> ... <==}.
+
+The number of lines in the HTML file is still high; it currently contains 1,009 lines.
+
+I also deleted everything from line 512 to the end.
+
+Now, our HTML file has 511 lines.
+
+Next, I want to remove the lines at the beginning.
+
+I deleted lines 1 through 90.
+
+Now, our HTML file has 422 lines.
+
+I saved the changes I made in \texttt{test.html.txt}.
+
+The original HTML file remains untouched.
+
+\subsubsection{5th Step}
+
+I saved the code provided by the AI into a file named \texttt{html\_to\_csv.sh}.
+
+The \texttt{html\_to\_csv.sh} file itself contains 167 lines of code.
+
+I ran the command \texttt{bash html\_to\_csv.sh} from within the same directory.
+
+The file \texttt{SOCR\_PD\_BiomedBigMetadata.csv} was generated.
+
+I verified the dataset, and it was correct.
+
+Finally, I was able to obtain this dataset.
+
+\subsubsection{6th Step}
+
+I have selected these five features from \texttt{SOCR\_PD\_BiomedBigMetadata.csv}:
+\begin{itemize}[leftmargin=*, noitemsep]
+\item \textit{UPDRS\_part\_I}: Assessment of the first part of Parkinson's symptoms
+\item \textit{UPDRS\_part\_II}: Assessment of daily living activities
+\item \textit{UPDRS\_part\_III}: Motor assessment of the patient
+\item \textit{Weight}: Patient's weight
+\item \textit{Age}: Patient's age
+\end{itemize}
+
+The identifier for each patient is `Cases', and the time variable is `Time'.
+
+\subsubsection{7th Step}
+
+\begin{lstlisting}[style=rcode]
+# Load the dataset
+pd <- read.csv("SOCR_PD_BiomedBigMetadata.csv", header = TRUE)
+
+# Display the first rows
+head(pd)
+
+# Check the structure of the dataset
+str(pd)
+\end{lstlisting}
+
+\subsubsection{8th Step}
+
+\begin{lstlisting}[style=rcode]
+# Load the dataset
+pd <- read.csv("SOCR_PD_BiomedBigMetadata.csv", header = TRUE)
+
+
+names(pd)
+
+dim(pd)
+
+table(pd$Time)
+
+\end{lstlisting}
+
+OUTPUT:
+\begin{lstlisting}[style=outputblock]
+ [1] "Cases"                        "L_caudate_ComputeArea"       
+ [3] "L_caudate_Volume"             "R_caudate_ComputeArea"       
+ [5] "R_caudate_Volume"             "L_putamen_ComputeArea"       
+ [7] "L_putamen_Volume"             "R_putamen_ComputeArea"       
+ [9] "R_putamen_Volume"             "L_hippocampus_ComputeArea"   
+[11] "L_hippocampus_Volume"         "R_hippocampus_ComputeArea"   
+[13] "R_hippocampus_Volume"         "cerebellum_ComputeArea"      
+[15] "cerebellum_Volume"            "L_lingual_gyrus_ComputeArea" 
+[17] "L_lingual_gyrus_Volume"       "R_lingual_gyrus_ComputeArea" 
+[19] "R_lingual_gyrus_Volume"       "L_fusiform_gyrus_ComputeArea"
+[21] "L_fusiform_gyrus_Volume"      "R_fusiform_gyrus_ComputeArea"
+[23] "R_fusiform_gyrus_Volume"      "Sex"                         
+[25] "Weight"                       "Age"                         
+[27] "Dx"                           "chr12_rs34637584_GT"         
+[29] "chr17_rs11868035_GT"          "UPDRS_part_I"                
+[31] "UPDRS_part_II"                "UPDRS_part_III"              
+[33] "Time"                        
+[1] 1128   33
+
+  0   6  12  18 
+282 282 282 282 
+\end{lstlisting}
+
+\subsubsection{9th Step}
+
+``Joda'' is inspired by a Persian word that means ``separator.''
+
+I use ``joda'' to keep the items I want to print separate from one another.
+
+In my opinion, ``\texttt{joda()}'' is a function that R is sorely lacking; in fact, R should execute it automatically after completing a set of commands.
+
+\begin{lstlisting}[style=rcode]
+joda <- function(){
+    cat("\n\n")
+    for (i in 1:70) {
+        cat("_")
+    }
+    cat("\n\n")
+} ;joda()
+
+# Load the dataset
+pd <- read.csv("SOCR_PD_BiomedBigMetadata.csv", header = TRUE)
+
+
+names(pd) ;joda()
+
+dim(pd) ;joda()
+
+table(pd$Time) ;joda()
+\end{lstlisting}
+
+By doing this, we examine the column names, the dimensions of the dataset, and the number of observations at each time point.
+
+
+OUTPUT:
+\begin{lstlisting}[style=outputblock]
+______________________________________________________________________
+
+ [1] "Cases"                        "L_caudate_ComputeArea"       
+ [3] "L_caudate_Volume"             "R_caudate_ComputeArea"       
+ [5] "R_caudate_Volume"             "L_putamen_ComputeArea"       
+ [7] "L_putamen_Volume"             "R_putamen_ComputeArea"       
+ [9] "R_putamen_Volume"             "L_hippocampus_ComputeArea"   
+[11] "L_hippocampus_Volume"         "R_hippocampus_ComputeArea"   
+[13] "R_hippocampus_Volume"         "cerebellum_ComputeArea"      
+[15] "cerebellum_Volume"            "L_lingual_gyrus_ComputeArea" 
+[17] "L_lingual_gyrus_Volume"       "R_lingual_gyrus_ComputeArea" 
+[19] "R_lingual_gyrus_Volume"       "L_fusiform_gyrus_ComputeArea"
+[21] "L_fusiform_gyrus_Volume"      "R_fusiform_gyrus_ComputeArea"
+[23] "R_fusiform_gyrus_Volume"      "Sex"                         
+[25] "Weight"                       "Age"                         
+[27] "Dx"                           "chr12_rs34637584_GT"         
+[29] "chr17_rs11868035_GT"          "UPDRS_part_I"                
+[31] "UPDRS_part_II"                "UPDRS_part_III"              
+[33] "Time"                        
+
+
+______________________________________________________________________
+
+[1] 1128   33
+
+
+______________________________________________________________________
+
+
+  0   6  12  18 
+282 282 282 282 
+
+
+______________________________________________________________________
+\end{lstlisting}
+
+\subsubsection{10th Step}
+
+We selected only seven columns from the original dataset:
+
+\begin{lstlisting}[style=rcode]
+joda <- function(){
+    cat("\n\n")
+    for (i in 1:70) {
+        cat("_")
+    }
+    cat("\n\n")
+} ;joda()
+
+# Load the dataset
+pd <- read.csv("SOCR_PD_BiomedBigMetadata.csv", header = TRUE)
+
+
+pd_small <- pd[, c(
+  "Cases",
+  "Time",
+  "UPDRS_part_I",
+  "UPDRS_part_II",
+  "UPDRS_part_III",
+  "Weight",
+  "Age"
+)]
+
+head(pd_small) ;joda()
+
+\end{lstlisting}
+
+OUTPUT:
+\begin{lstlisting}[style=outputblock]
+______________________________________________________________________
+
+  Cases Time UPDRS_part_I UPDRS_part_II UPDRS_part_III Weight Age
+1     2    0            1            12              1     84  67
+2     2    6            1            12              1     84  67
+3     2   12            1            12              1     84  67
+4     2   18            1            12              1     84  67
+5     3    0            0            19             22     97  39
+6     3    6            0            19             22     97  39
+
+
+______________________________________________________________________
+
+\end{lstlisting}
+
+\subsubsection{11th Step}
+
+\begin{lstlisting}[style=rcode]
+# Load the dataset
+pd <- read.csv("SOCR_PD_BiomedBigMetadata.csv", header = TRUE)
+
+pd_small <- pd[, c(
+  "Cases",
+  "Time",
+  "UPDRS_part_I",
+  "UPDRS_part_II",
+  "UPDRS_part_III",
+  "Weight",
+  "Age"
+)]
+
+pd_wide <- reshape(
+  pd_small,
+  idvar = "Cases",
+  timevar = "Time",
+  direction = "wide"
+)
+
+head(pd_wide)
+\end{lstlisting}
+
+OUTPUT:
+\begin{lstlisting}[style=outputblock]
+   Cases UPDRS_part_I.0 UPDRS_part_II.0 UPDRS_part_III.0 Weight.0 Age.0
+1      2              1              12                1       84    67
+5      3              0              19               22       97    39
+9      6              1              15               19       96    54
+13     7              1              17               29       79    53
+17     8              1              13               11       79    46
+21    10              0               2               16       71    56
+   UPDRS_part_I.6 UPDRS_part_II.6 UPDRS_part_III.6 Weight.6 Age.6
+1               1              12                1       84    67
+5               0              19               22       97    39
+9               1              15               19       96    54
+13              1              17               29       79    53
+17              1              13               11       79    46
+21              0               2               16       71    56
+   UPDRS_part_I.12 UPDRS_part_II.12 UPDRS_part_III.12 Weight.12 Age.12
+1                1               12                 1        84     67
+5                0               19                22        97     39
+9                1               15                19        96     54
+13               1               17                29        79     53
+17               1               13                11        79     46
+21               0                2                16        71     56
+   UPDRS_part_I.18 UPDRS_part_II.18 UPDRS_part_III.18 Weight.18 Age.18
+1                1               12                 1        84     67
+5                0               19                22        97     39
+9                1               15                19        96     54
+13               1               17                29        79     53
+17               1               13                11        79     46
+21               0                2                16        71     56
+\end{lstlisting}
+
+\begin{itemize}
+\item \texttt{idvar}: Specifies the identifier for each patient.
+\item \texttt{timevar}: Specifies the column used to distinguish time points.
+\item \texttt{direction = "wide"}: Performs the conversion from ``long'' to ``wide'' format.
+\end{itemize}
+
+\subsubsection{12th Step}
+
+\begin{lstlisting}[style=rcode]
+joda <- function(){
+    cat("\n\n")
+    for (i in 1:70) {
+        cat("_")
+    }
+    cat("\n\n")
+} ;joda()
+
+# Load the dataset
+pd <- read.csv("SOCR_PD_BiomedBigMetadata.csv", header = TRUE)
+
+pd_small <- pd[, c(
+  "Cases",
+  "Time",
+  "UPDRS_part_I",
+  "UPDRS_part_II",
+  "UPDRS_part_III",
+  "Weight",
+  "Age"
+)]
+
+pd_wide <- reshape(
+  pd_small,
+  idvar = "Cases",
+  timevar = "Time",
+  direction = "wide"
+)
+
+
+# Check dimensions
+dim(pd_small) ;joda()
+dim(pd_wide) ;joda()
+
+# Check number of patients
+length(unique(pd$Cases)) ;joda()
+
+# Check missing values
+sum(is.na(pd_wide)) ;joda()
+
+
+\end{lstlisting}
+
+OUTPUT:
+\begin{lstlisting}[style=outputblock]
+______________________________________________________________________
+
+[1] 1128    7
+
+
+______________________________________________________________________
+
+[1] 282  21
+
+
+______________________________________________________________________
+
+[1] 282
+
+
+______________________________________________________________________
+
+[1] 0
+
+
+______________________________________________________________________
+
+\end{lstlisting}
+
+\subsubsection{13th Step}
+
+\begin{lstlisting}[style=rcode]
+joda <- function(){
+    cat("\n\n")
+    for (i in 1:70) {
+        cat("_")
+    }
+    cat("\n\n")
+} ;joda()
+
+# Load the dataset
+pd <- read.csv("SOCR_PD_BiomedBigMetadata.csv", header = TRUE)
+
+pd_small <- pd[, c(
+  "Cases",
+  "Time",
+  "UPDRS_part_I",
+  "UPDRS_part_II",
+  "UPDRS_part_III",
+  "Weight",
+  "Age"
+)]
+
+pd_wide <- reshape(
+  pd_small,
+  idvar = "Cases",
+  timevar = "Time",
+  direction = "wide"
+)
+
+
+write.csv(
+  pd_wide,
+  "SOCR_PD_Wide.csv",
+  # Never mind the row numbers.
+  row.names = FALSE
+)
+
+\end{lstlisting}
+
+\subsubsection{14th Step}
+
+I need to consolidate all the code for exercise 2.24.2 and then save it. The code should be structured so that the outputs are separated using \texttt{joda()}, with each section including an explanation of what is being printed.
+Artificial intelligence did this for me. YES.
+
+\subsection{2.24.3}
+\textbf{Data Frames}\\
+Create a Data Frame of the SOCR Parkinson's Disease data and compute a summary of three features you select.
+
+\textbf{DONE}
+
+\rinc{Exercise_2_24_3.R}
+
+\subsection{2.24.4}
+\textbf{Data Stratification}\\
+Using the same SOCR Parkinson's Disease data:
+\begin{itemize}[leftmargin=*, noitemsep]
+\item \texttt{2.24.4\_1} Extract the first 10 subjects
+\item \texttt{2.24.4\_2} Find the cases for which L\_caudate\_ComputeArea < 600
+\item \texttt{2.24.4\_3} Sort the subjects based on L\_caudate\_Volume
+\item \texttt{2.24.4\_4} Gernerate frequency and probability tables for Gender and Age
+\item \texttt{2.24.4\_5} Compute the mean Age and the correlation between Age and Weight
+\item \texttt{2.24.4\_6} Plot the histogram and density for R\_fusiform\_gyrus\_Volume
+\item \texttt{2.24.4\_7} Create a scatterplot of L\_fusiform\_gyrus\_Volume vs. R\_fusiform\_gyrus\_Volume
+\end{itemize}
+Note: You don't have to apply these data filters sequentially, but this can also be done for deeper stratification.
+
+
+\textbf{DONE}
+
+After a lot of effort, Exercise 2.24.4 is finally done. I wonder if the professors actually attach any importance to all these exercises and the various projects we submit, or if they only look at the final exam papers.
+
+\subsubsection{2.24.4\_1}
+\textbf{DONE}
+
+\rinc{Exercise_2_24_4_1.R}
+
+\subsubsection{2.24.4\_2}
+
+In other words, we need to identify patients from the Parkinson's dataset whose left caudate nucleus area is less than 600.
+
+
+\begin{itemize}[leftmargin=*, noitemsep]
+\item \texttt{Cases} is the identifier for each patient.
+\item \texttt{L\_caudate\_ComputeArea} is the surface area of the left caudate nucleus in the brain.
+\end{itemize}
+
+We want to select only those patients who satisfy the following condition:
+
+\[ \text{L\_caudate\_ComputeArea} < 600 \]
+
+\textbf{DONE}
+
+\rinc{Exercise_2_24_4_2.R}
+
+\subsubsection{2.24.4\_3}
+
+In other words, we must sort the subjects based on the volume of the left caudate nucleus in the brain.
+
+\textbf{DONE}
+
+\rinc{Exercise_2_24_4_3.R}
+
+\subsubsection{2.24.4\_4}
+
+\begin{itemize}[leftmargin=*, noitemsep]
+\item Frequency Table: Shows how many times each value is repeated in the data.
+\item Probability Table: Shows the proportion of each value relative to the total number of observations.
+\end{itemize}
+
+\textbf{DONE}
+
+\rinc{Exercise_2_24_4_4.R}
+
+The code has become so long that I created a \texttt{step()} function to break it down further.
+
+\subsubsection{2.24.4\_5}
+
+\textbf{DONE}
+
+\rinc{Exercise_2_24_4_5.R}
+
+The professor says that these exercises are simple, but for each one, artificial intelligence generates a significant amount of code---and it keeps insisting that one shouldn't just stop there, but rather do a few additional things as well.
+
+I have little time, and I have to get all of this done.
+
+\subsubsection{2.24.4\_6}
+
+A histogram shows how the values of a variable are distributed and how many observations fall within each interval.
+
+A density plot shows the general shape of the data distribution as a smooth curve.
+
+R\_fusiform\_gyrus\_Volume: This variable represents the volume of the fusiform gyrus in the right hemisphere of the brain.
+
+A density plot displays the concentration of data with respect to a specific variable.
+Density is defined as the number of observations within an interval, divided by the product of the interval width and the total number of observations.
+In R, however, a different formula is used to produce a smoother density curve; this is known as KDE, or Kernel Density Estimation.
+
+\begin{lstlisting}[style=rcode]
+
+# ==========================================
+# Exercise 2.24.4_6
+# Histogram and Density Plot
+# ==========================================
+
+# Load the dataset
+pd <- read.csv("SOCR_PD_BiomedBigMetadata.csv",
+               header = TRUE)
+
+# Select the variable
+x <- pd$R_fusiform_gyrus_Volume
+
+# Check the variable
+summary(x)
+
+# Check missing values
+sum(is.na(x))
+
+# ==========================================
+# Histogram
+# ==========================================
+
+hist(
+  x,
+  main = "Histogram of Right Fusiform Gyrus Volume",
+  xlab = "Right Fusiform Gyrus Volume",
+  ylab = "Frequency",
+  col = "lightblue",
+  border = "black"
+)
+
+# ==========================================
+# Density Plot
+# ==========================================
+
+plot(
+  density(x, na.rm = TRUE),
+  main = "Density Plot of Right Fusiform Gyrus Volume",
+  xlab = "Right Fusiform Gyrus Volume",
+  ylab = "Density",
+  col = "blue",
+  lwd = 2
+)
+
+
+# ==========================================
+
+hist(
+  x[!is.na(x)],
+  main = "Histogram of Right Fusiform Gyrus Volume",
+  xlab = "Right Fusiform Gyrus Volume",
+  ylab = "Frequency",
+  col = "lightblue",
+  border = "black"
+)
+
+\end{lstlisting}
+
+\rinc{Exercise_2_24_4_6.R}
+
+\textbf{DONE}
+
+\subsubsection{2.24.4\_7}
+
+\textbf{DONE}
+
+\paragraph{What does \texttt{pch = 19} mean? What does it do?}
+
+The term \texttt{pch} stands for ``Plotting Character''---that is, the symbol used to represent each observation on a plot.
+
+In the \texttt{plot()} function, it determines the shape used to display each data point.
+Therefore, in our exercise, using \texttt{pch = 19} results in the points on the plot appearing as solid, filled-in shapes.
+
+\paragraph{What is \texttt{use = "complete.obs"}, and what does it do?}
+
+This parameter is used with the \texttt{cor()} function.
+
+Sometimes, datasets contain cells with missing values. In R, these missing values are represented as \texttt{NA}.
+
+\texttt{complete.obs} means the following:
+
+Only include observations that have valid (non-missing) values for both variables, X and Y, when calculating the correlation.
+Consequently, in the example above, any observation where the value for Y is \texttt{NA} will be excluded.
+
+If there are no missing values in either variable, using \texttt{complete.obs} will have no effect on the result.
+
+\paragraph{Code}
+
+\rinc{Exercise_2_24_4_7.R}
+
+Each point in the scatter plot corresponds to an observation. We have displayed them in different colors based on the patient's gender.
+
+\subsection{2.24.5}
+
+\textbf{Simulation}
+\begin{itemize}[leftmargin=*, noitemsep]
+\item A. Normal and Cauchy Distributions
+  \begin{itemize}[leftmargin=*, noitemsep]
+  \item \texttt{A.1} Generate 1,000 standard normal variables
+  \item \texttt{A.2} Generate 1,200 Cauchy distributed random variables
+  \item \texttt{A.3} Generate a quantile-quantile (Q-Q) probability plot of the two samples.
+  \end{itemize}
+\item B. Student's t Distribution
+  \begin{itemize}[leftmargin=*, noitemsep]
+  \item \texttt{B.1} Repeat this with 1,500 student t distributed random variables with df=20
+  \item \texttt{B.2} Generate a quantile-quantile (Q-Q) probability plot.
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{A.1}
+The standard normal distribution is a normal distribution with two defining characteristics:
+\begin{itemize}[leftmargin=*, noitemsep]
+\item The mean is zero.
+\item The standard deviation is one.
+\end{itemize}
+Mathematically:
+\[ X \sim N(0,1) \]
+
+\textbf{DONE}
+
+\rinc{Exercise_2_24_5_A.1.R}
+
+\paragraph{What is \texttt{xlab = "Values"}? What is it short for, and what does it do?}
+
+\begin{itemize}[leftmargin=*, noitemsep]
+\item \textbf{xlab} stands for \textbf{X Label}.
+\item It refers to the label for the horizontal axis of a plot.
+\item The term \texttt{"Values"} is the label displayed below the horizontal axis.
+\end{itemize}
+
+In our exercise, this axis represents the values of random variables.
+What is \texttt{ylab = "Frequency"}? What is it short for, and what does it do?
+
+\begin{itemize}[leftmargin=*, noitemsep]
+\item \textbf{ylab} stands for \textbf{Y Label}.
+\item It refers to the label for the vertical axis of a plot.
+\item The term \texttt{"Frequency"} indicates how often something occurs.
+\end{itemize}
+
+In a histogram, the vertical axis shows the number of observations that fall into each interval.
+
+\paragraph{What is \texttt{col = "lightblue"}? What is it short for, and what does it do?}
+
+\begin{itemize}[leftmargin=*, noitemsep]
+\item \textbf{col} stands for \textbf{Color}.
+\item It is used to specify the color of the interior of the histogram bars.
+\item \texttt{"lightblue"} means light blue.
+\end{itemize}
+
+For example, you could also try these colors:
+
+\begin{lstlisting}[style=outputblock]
+col = "red"
+col = "green"
+col = "yellow"
+col = "pink"
+col = "lightgreen"
+\end{lstlisting}
+
+\paragraph{What is \texttt{border = "black"}? What is it short for, and what does it do?}
+
+\begin{itemize}[leftmargin=*, noitemsep]
+\item \textbf{border} refers to the outline or edge.
+\item It is used to specify the color of the lines surrounding the histogram bars.
+\item \texttt{"black"} means black.
+\end{itemize}
+
+For example:
+
+\begin{lstlisting}[style=outputblock]
+border = "red"
+\end{lstlisting}
+
+This makes the lines around the bars red.
+
+\subsubsection{A.2}
+
+I came to regret writing everything inside the code.
+
+The Cauchy distribution bears some resemblance to the normal distribution, but it differs in significant ways:
+\begin{itemize}[leftmargin=*, noitemsep]
+\item It has a tall peak at the center.
+\item Its tails are heavier than those of the normal distribution.
+\item The probability of observing values very far from the center is higher.
+\item Its theoretical mean and variance are undefined.
+\end{itemize}
+
+In the R programming language, there is a function called \texttt{rcauchy()} used to generate random variables from a Cauchy distribution.
+Function syntax:
+\begin{lstlisting}[style=rcode]
+rcauchy(n, location, scale)
+\end{lstlisting}
+
+Parameter definitions:
+\begin{itemize}[leftmargin=*, noitemsep]
+\item \texttt{n}: The number of random variables to generate.
+\item \texttt{location}: The location parameter; typically zero for a standard Cauchy distribution.
+\item \texttt{scale}: The scale parameter; typically one for a standard Cauchy distribution.
+\end{itemize}
+
+\textbf{DONE}
+
+\rinc{Exercise_2_24_5_A.2.R}
+
+\subsubsection{A.3}
+
+Q-Q stands for Quantile-Quantile.
+
+This plot compares two datasets in terms of their statistical distributions.
+
+The core idea is as follows:
+\begin{itemize}[leftmargin=*, noitemsep]
+\item If the points lie approximately along a straight line, the two distributions are very similar.
+\item If the points deviate from the straight line, there are differences between the distributions.
+\item If the points deviate significantly from the line at the ends of the plot, it may indicate differences in the tails of the distributions.
+\end{itemize}
+In our exercise, we expect to observe differences in the tails between the Normal and Cauchy distributions.
+
+\textbf{DONE}
+
+\rinc{Exercise_2_24_5_A.3.R}
+
+\subsubsection{B.1}
+
+What is df? The term ``df'' stands for ``Degrees of Freedom.''
+
+\textbf{DONE}
+
+\rinc{Exercise_2_24_5_B.1.R}
+
+\subsubsection{B.2}
+
+\textbf{DONE}
+
+I no longer want to see an exercise that is itself composed of several exercises.
+
+\rinc{Exercise_2_24_5_B.2.R}
+
+\subsection{2.24.6}
+\textbf{Programming}\\
+Generate a function that computes the arithmetic average and compare it against the \texttt{mean()} function using the simulation data you generated in the last question.
+
+\textbf{DONE}
+
+\rinc{Exercise_2_24_6.R}
+
+I just took a look ahead at the upcoming exercises and realized there's a whole world of them. Each exercise actually contains several other exercises within it.
+
+\section{Chapter 3}
+
+\subsection{3.17.1}
+\textbf{Import, Plot, Summarize and Save Data}\\
+Load the following two datasets, generate summary statistics for all variables, plot some of the features (e.g., histograms, box plots, density plots, etc.), and save the data locally as CSV files:
+\begin{itemize}[leftmargin=*, noitemsep]
+\item ALS case-study data, \url{https://umich.instructure.com/courses/38100/files/folder/ Case_Studies/15_ALS_CaseStudy.}
+\item SOCR Knee Pain Data, \url{http://wiki.socr.umich.edu/index.php/SOCR_Data_KneePainData_041409.}
+\end{itemize}
+
+\subsubsection{Roadmap}
+\begin{quote}
+A: ALS case-study data\\
+\quad \texttt{A.1} Load it\\
+\quad \texttt{A.2} Generate summery statistics for all variables\\
+\quad \texttt{A.3} plot some of the features\\
+\quad \texttt{A.4} save the data locally as CSV files\\
+B: SOCR Knee Pain Data\\
+\quad \texttt{B.1} Load it\\
+\quad \texttt{B.2} Generate summery statistics for all variables\\
+\quad \texttt{B.3} plot some of the features\\
+\quad \texttt{B.4} save the data locally as CSV files
+\end{quote}
+
+\paragraph{A.1}
+
+Based on my past experiences, I've decided not to load the dataset using \texttt{read\_html()}; instead, I'll download it and use \texttt{read.csv()}. This is almost certainly going to be an absolute nightmare. But I have no choice.
+
+I am encountering many problems while trying to download this dataset.; one of them is:
+\begin{lstlisting}[style=outputblock]
+Not Authorized
+You are not authorized to access this site because you are located in a country subject to U.S. trade restrictions.
+\end{lstlisting}
+Another of them is this:
+\begin{lstlisting}[style=outputblock]
+People from Iran, Colombia, North Korea, and China are not permitted to use it.
+\end{lstlisting}
+And another one is this:
+\begin{lstlisting}[style=outputblock]
+Not Acceptable
+
+An appropriate representation of the requested resource could not be found on this server.
+Apache Server at umich.instructure.com Port 80
+\end{lstlisting}
+That was Brutual and Strange.
+
+But finally, after a great deal of effort, I managed to download these:
+\begin{itemize}[leftmargin=*, noitemsep]
+\item \textit{15\_ALS\_CaseStudy\_Docs.docx}
+\item \textit{ALS\_PROACT\_DataDictionary.pdf}
+\item \textit{ALS\_TestingData\_78.csv}
+\item \textit{ALS\_TrainingData\_2223.csv}
+\end{itemize}
+
+Now it is time to load it by Useing this:
+\begin{lstlisting}[style=rcode]
+
+our_dataset <- read.csv("ALS_TrainingData_2223.csv", header=TRUE)
+
+str(our_dataset)
+
+\end{lstlisting}
+These two lines of code are too small for me to store them separately. So, they can just stay here.
+
+\textbf{DONE}
+
+\paragraph{B.1}
+I don't want to do the tasks in order.
+
+The Actual Link is this:
+\texttt{https://wiki.socr.umich.edu/index.php/SOCR\_Data\_KneePainData\_041409}
+
+I cannot remeber the correct link of the \texttt{A.1}.
+
+I saved page as \texttt{SOCR Data KneePainData 041409 - SOCR.html} by using ``Save page as html'' option.
+
+I make copy of \texttt{SOCR Data KneePainData 041409 - SOCR.html} and named it \texttt{Shrinkate2.html.txt} i want to do the exact thing that i done with \texttt{SOCR\_PD\_BiomedBigMetadata.csv} before (long time ago).
+
+As you can see. my English is very awful btw.
+
+I removed lines before line 91. the whole \texttt{Shrinkate2.html.txt} was 43688 Lines. Now it is 43599 Lines.
+
+I removed lines after lin 43341. now \texttt{Shrinkate2.html.txt} has 43341 lines.
+
+I removed lines from 104 to 43240 and replaced it with \texttt{*******************************}. now \texttt{Shrinkate2.html.txt} has only 205 lines.
+
+\begin{lstlisting}[style=outputblock]
+THE NEXT DAY
+\end{lstlisting}
+
+It is time to send \texttt{Shrinkate2.html.txt} to a LLM to write me a code to transfer \texttt{SOCR Data KneePainData 041409 - SOCR.html} into \texttt{SOCR Data KneePainData 041409 - SOCR.csv}
+
+My Tokens with chatgpt.com has been over. But me restrictions with Deepseek has been over to. So Deepseek cooked me \texttt{html\_to\_csv\_2.sh} wich translated \texttt{SOCR Data KneePainData 041409 - SOCR.html} into \texttt{SOCR Data KneePainData 041409 - SOCR.csv}. From deep of my heart, Thank you Liang Wenfeng.
+
+Now it is Time to test this code:
+\begin{lstlisting}[style=rcode]
+
+our_dataset <- read.csv("SOCR_Data_KneePainData_041409.csv", header=TRUE)
+
+str(our_dataset)
+
+\end{lstlisting}
+
+everything about \texttt{SOCR\_Data\_KneePainData\_041409.csv} is correct.
+
+\subsubsection{A.2}
+
+\rinc{Exercise_3_17_1_A.2.R}
+
+\textbf{DONE}
+
+\begin{lstlisting}[style=rcode]
+for (i in 1:ncol(als)) {
+  
+  col_name <- names(als)[i]
+  col_data <- als[[i]]
+  
+  # if the column is NOT numeric, print its frequency table
+  if (!is.numeric(col_data)) {
+    cat("\n=====", col_name, "=====\n")
+    print(table(col_data, useNA = "ifany"))
+  }
+}
+
+\end{lstlisting}
+
+\paragraph{Explaning the code above:}
+
+\subparagraph{Line 1: \texttt{for (i in 1:ncol(als)) \{}}
+
+\textbf{\texttt{ncol(als)}} = The number of columns in the dataset. If the dataset has 101 columns, \texttt{ncol(als)} becomes 101.
+
+\textbf{\texttt{1:ncol(als)}} = Creates a numeric sequence: \texttt{1, 2, 3, ..., 101}. (The \texttt{:} symbol means ``up to'' or ``through''.)
+
+\textbf{\texttt{for (i in ...)}} = Creates a loop. In each iteration, the variable \texttt{i} takes on one of these numbers: first 1, then 2, then 3, and so on, up to 101.
+
+In short: ``For every column number from 1 to the last column, repeat the operations inside the curly braces.''
+
+\subparagraph{Line 2: \texttt{col\_name <- names(als)[i]}}
+
+\textbf{\texttt{names(als)}} = A vector containing the names of all columns---for example, \texttt{c("ID", "Age\_mean", "Albumin\_max", ...)}.
+
+\textbf{\texttt{[i]}} = The i-th element of that vector. If \texttt{i = 2}, then \texttt{names(als)[2]} becomes \texttt{"Age\_mean"}.
+
+\textbf{\texttt{<-}} = Assignment. This stores the name in the variable \texttt{col\_name}.
+
+In short: ``Assign the name of the i-th column to \texttt{col\_name}.''
+
+\subparagraph{Line 3: \texttt{col\_data <- als[[i]]}}
+
+\textbf{\texttt{als[[i]]}} = The i-th column itself, represented as a vector. Note the use of double square brackets \texttt{[[ ]]} rather than single ones. While \texttt{als[i]} would return a single-column data frame, \texttt{als[[i]]} returns a simple vector---a format better suited for functions like \texttt{is.numeric} and \texttt{table}. Summary: ``Store the data from the i-th column in \texttt{col\_data}.''
+
+\subparagraph{Line 4: \texttt{if (!is.numeric(col\_data)) \{}}
+
+\textbf{\texttt{is.numeric(col\_data)}} = Returns \texttt{TRUE} if the column is numeric, and \texttt{FALSE} otherwise.
+
+\textbf{\texttt{!}} = The negation operator (NOT). So, \texttt{!is.numeric(col\_data)} means: ``If the column is \textbf{not} numeric.''
+
+\textbf{\texttt{if (...)}} = A conditional statement. If the expression inside the parentheses is \texttt{TRUE}, the code within the curly braces is executed; if it is \texttt{FALSE}, that block is skipped, and the loop proceeds to the next column.
+
+Summary: ``If this column is not numeric, perform these actions.''
+
+\subparagraph{Line 5: \texttt{cat("\textbackslash n=====", col\_name, "=====\textbackslash n")}}
+
+\textbf{\texttt{cat()}} = Prints text without quotation marks (unlike \texttt{print}, which includes quotes around text).
+
+\textbf{\texttt{"\textbackslash n====="}} = An empty line (\texttt{\textbackslash n} stands for ``newline'') followed by \texttt{=====}.
+
+\textbf{\texttt{col\_name}} = The name of the column, which we stored in line 2.
+
+\textbf{\texttt{"=====\textbackslash n"}} = Another \texttt{=====}, followed by a newline.
+
+Result: Creates a clean, readable header in the output, such as:
+
+\begin{lstlisting}[style=outputblock]
+===== Gender_mean =====
+\end{lstlisting}
+
+Summary: ``Print a neat heading for each column to keep the output organized.''
+
+\subparagraph{Line 6: \texttt{print(table(col\_data, useNA = "ifany"))}}
+
+\textbf{\texttt{table(col\_data)}} = Creates a frequency table. For example, if the column is ``Sex,'' it counts the number of ``Male'' and ``Female'' entries. \textbf{\texttt{useNA = "ifany"}} = ``If an NA (missing value) exists, include it in the table.'' If there are no NAs, nothing is added.
+
+\textbf{\texttt{print(...)}} = Displays the result of the \texttt{table} in the output. (In the R console, \texttt{print} is optional because R displays the result automatically; however, inside loops or functions, you must explicitly include \texttt{print} for the output to appear.)
+
+Summary: ``Print the frequency table for this column, and include NAs (if any).''
+
+\subparagraph{Line 7: \texttt{\}}}
+
+End of the \texttt{if} block.
+
+\subparagraph{Line 8: \texttt{\}}}
+
+End of the \texttt{for} block. This means the loop proceeds to the next column.
+
+\subparagraph{Summary of the entire code in one sentence}
+
+\begin{quote}
+``Iterate through all columns of the dataset; if a column is not numeric, print its name as a header, then display its frequency table---including any NAs.''
+\end{quote}
+
+\subsubsection{B.2}
+
+With the same method of A.2 is \textbf{DONE}
+
+its code actually is \texttt{Exercise\_3\_17\_1\_A.2.R}
+
+\rinc{Exercise_3_17_1_A.2.R}
+
+\subsubsection{A.3 \& B.3}
+
+\textbf{DONE}
+
+For ALS, I suggest plotting these variables:
+Age\_mean, ALSFRS\_Total\_max, ALSFRS\_slope, Gender\_mean.
+
+For Knee Pain:
+x, Y, View.
+
+\rinc{Exercise_3_17_1_A.3_and_B.3.R}
+
+\subsubsection{A.4 \& B.4}
+I did these things right at the start.
+
+\textbf{DONE}
+
+\end{document}
